@@ -112,9 +112,6 @@ These items are open:
 - **No `quarter-flows.pyz` bundle.** The standalone command is `python3 -m quarter.pipeline`; the pyz with the Quarter
   Ingest client baked in and the `quarter-ingest` binary beside it (spec R2 §3) is not built here yet. `release.yml`
   ships a source archive, not a runnable bundle.
-- **The contract test** (R2 §4) against a pinned `quarter-ingest` release is scaffolded in `ingest.lock`, but the
-  schema SHA-256 pin is still to be captured from the pinned binary, and `examples/flows/run.sh` needs a real
-  `quarter-ingest` (via `QUARTER_INGEST_BIN`), so it is not run in CI yet.
 - **Vendored modules.** `python/quarter/files.py` (the Quarter Ingest client, pinned to the published ingest v0.3.2)
   and `python/quarter/money.py`, `python/quarter/bizdays.py`, `python/quarter/nickel/` (from the published Quarter
   Proofs v0.3.2, including `nickel/table.py`, the answer-table output that `pipeline/execute.py` writes CSV through)
