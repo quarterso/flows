@@ -1,0 +1,65 @@
+{
+  "_comment": "Vendored copies of other Quarter tools' Python that Quarter Flows imports at runtime. Each file sits at its original import path (never edited in place) and is pinned here by source repo, tag and SHA-256. Refresh and re-pin with: python3 scripts/vendor.py . Verify in CI with: python3 scripts/vendor.py --check (R2 spec section 4).",
+  "entries": [
+    {
+      "dest": "python/quarter/files.py",
+      "repo": "quarterso/ingest",
+      "ref": "v0.3.2",
+      "src": "python/quarter/files.py",
+      "sha256": "53ecc287d3d6e39b2ae05d91c70bfa37f395f1ae813332d36b4644ec853b84f0",
+      "pending": false,
+      "note": "The Quarter Ingest Python client (quarter.files). ingest v0.3.2 is published."
+    },
+    {
+      "dest": "python/quarter/money.py",
+      "repo": "quarterso/proofs",
+      "ref": "v0.3.3",
+      "src": "python/quarter/money.py",
+      "sha256": "9a4158fef0be41cb8b7415f05f3d0f97121274985224d67c06812b412f0e67be",
+      "pending": true,
+      "fallback_repo": "quarterso/quarter",
+      "fallback_ref": "c7f027ba4fb22a219efa1fd3ab2800aa5f9b80f8",
+      "note": "Quarter Proofs is not published yet; the expected tag is v0.3.3 (split order: proofs, then flows). Until it exists, verify against the quarter monorepo commit this was carved from."
+    },
+    {
+      "dest": "python/quarter/bizdays.py",
+      "repo": "quarterso/proofs",
+      "ref": "v0.3.3",
+      "src": "python/quarter/bizdays.py",
+      "sha256": "82a027ce3a9f6e72c388b02db2ca23d46a9329bb95bdd34a02cecc32f45eef44",
+      "pending": true,
+      "fallback_repo": "quarterso/quarter",
+      "fallback_ref": "c7f027ba4fb22a219efa1fd3ab2800aa5f9b80f8"
+    },
+    {
+      "dest": "python/quarter/nickel/__init__.py",
+      "repo": "quarterso/proofs",
+      "ref": "v0.3.3",
+      "src": "python/quarter/nickel/__init__.py",
+      "sha256": "cb8e628969d2748daf585609cf66521c4e741d2376210f76fd19775c54669b95",
+      "pending": true,
+      "fallback_repo": "quarterso/quarter",
+      "fallback_ref": "c7f027ba4fb22a219efa1fd3ab2800aa5f9b80f8"
+    },
+    {
+      "dest": "python/quarter/nickel/payouts.py",
+      "repo": "quarterso/proofs",
+      "ref": "v0.3.3",
+      "src": "python/quarter/nickel/payouts.py",
+      "sha256": "d4245f7e9dbfec0bac4b17b9a1ebffe23abaf1209ecc4245cbbeeeb07fca9ef5",
+      "pending": true,
+      "fallback_repo": "quarterso/quarter",
+      "fallback_ref": "c7f027ba4fb22a219efa1fd3ab2800aa5f9b80f8"
+    },
+    {
+      "dest": "python/quarter/nickel/gross_to_net.py",
+      "repo": "quarterso/proofs",
+      "ref": "v0.3.3",
+      "src": "python/quarter/nickel/gross_to_net.py",
+      "sha256": "b155a18359cafedbb9c56703d976606ddef34ca42233e6e3c60bd85f95e7e631",
+      "pending": true,
+      "fallback_repo": "quarterso/quarter",
+      "fallback_ref": "c7f027ba4fb22a219efa1fd3ab2800aa5f9b80f8"
+    }
+  ]
+}

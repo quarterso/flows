@@ -1,4 +1,6 @@
 # Ruff settings for the Python package: the Quarter platform's line length.
 line-length = 120
-# The moved platform files stay byte-identical to the platform until the platform imports them.
-extend-exclude = ["quarter/bizdays.py", "quarter/money.py"]
+# Quarter Flows supports Python 3.11 or newer (pipeline/spec.py uses tomllib; execute.py uses datetime.UTC).
+target-version = "py311"
+# Vendored files are never edited in place (see python/quarter/VENDORED.md); ruff leaves them alone.
+extend-exclude = ["quarter/files.py", "quarter/money.py", "quarter/bizdays.py", "quarter/nickel"]
