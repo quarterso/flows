@@ -62,8 +62,7 @@ jobs:
   vendor:
     # The vendored modules (python/quarter/files.py from ingest; python/quarter/{money,bizdays}.py and
     # python/quarter/nickel/ including table.py from proofs) must match their pins in vendor.lock (R2 spec section 4).
-    # ingest is public, so the job token reads it. The proofs modules are pinned pending until proofs is pushed and
-    # tagged; see the README "Not done yet".
+    # ingest v0.3.2 and proofs v0.3.2 are published public tags, so the job token fetches them by URL.
     name: vendor copy-check
     runs-on: ubuntu-24.04
     timeout-minutes: 10

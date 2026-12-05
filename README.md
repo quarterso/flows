@@ -116,11 +116,10 @@ These items are open:
   schema SHA-256 pin is still to be captured from the pinned binary, and `examples/flows/run.sh` needs a real
   `quarter-ingest` (via `QUARTER_INGEST_BIN`), so it is not run in CI yet.
 - **Vendored modules.** `python/quarter/files.py` (the Quarter Ingest client, pinned to the published ingest v0.3.2)
-  and `python/quarter/money.py`, `python/quarter/bizdays.py`, `python/quarter/nickel/` (from Quarter Proofs,
-  including `nickel/table.py`, the answer-table output that `pipeline/execute.py` writes CSV through) are vendored
-  copies, pinned in `vendor.lock`; see `python/quarter/VENDORED.md`. The proofs modules are pinned `pending` to a
-  not-yet-published proofs v0.3.2: until proofs is pushed and tagged, the vendor copy-check reads them from a local
-  proofs checkout named by `QUARTER_PROOFS_SRC`, so the CI `vendor` job stays red for them until proofs is public.
+  and `python/quarter/money.py`, `python/quarter/bizdays.py`, `python/quarter/nickel/` (from the published Quarter
+  Proofs v0.3.2, including `nickel/table.py`, the answer-table output that `pipeline/execute.py` writes CSV through)
+  are vendored copies, pinned in `vendor.lock`; see `python/quarter/VENDORED.md`. The CI `vendor` job fetches each
+  pinned tag by URL and fails on any mismatch.
 - **macOS CI** turns on when the repo goes public; while private, CI is Linux-only.
 
 See the [Quarter family page](https://github.com/quarterso/quarter) for all the tools.

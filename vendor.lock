@@ -1,5 +1,5 @@
 {
-  "_comment": "Vendored copies of other Quarter tools' Python that Quarter Flows imports at runtime. Each file sits at its original import path (never edited in place) and is pinned here by source repo, tag and SHA-256. Refresh and re-pin with: python3 scripts/vendor.py . Verify in CI with: python3 scripts/vendor.py --check (R2 spec section 4). The Quarter Ingest client is published (ingest v0.3.2). The Quarter Proofs modules are not published yet, so they are pinned pending to quarterso/proofs v0.3.2 with a fallback to the proofs repo; until proofs is pushed to GitHub, the copy-check reads them from a local proofs checkout given by QUARTER_PROOFS_SRC (the proofs repository root). table.py is Proofs' own answer-table output and exists only in proofs, not in the quarter monorepo.",
+  "_comment": "Vendored copies of other Quarter tools' Python that Quarter Flows imports at runtime. Each file sits at its original import path (never edited in place) and is pinned here by source repo, tag and SHA-256. Refresh and re-pin with: python3 scripts/vendor.py . Verify in CI with: python3 scripts/vendor.py --check (R2 spec section 4). The Quarter Ingest client is pinned to ingest v0.3.2; the Quarter Proofs modules (its minor-units and business-day math, the nickel steps, and its answer-table output table.py) are pinned to proofs v0.3.2. Both are published tags, fetched by URL.",
   "entries": [
     {
       "dest": "python/quarter/files.py",
@@ -8,7 +8,7 @@
       "src": "python/quarter/files.py",
       "sha256": "53ecc287d3d6e39b2ae05d91c70bfa37f395f1ae813332d36b4644ec853b84f0",
       "pending": false,
-      "note": "The Quarter Ingest Python client (quarter.files). ingest v0.3.2 is published."
+      "note": "The Quarter Ingest Python client (quarter.files)."
     },
     {
       "dest": "python/quarter/money.py",
@@ -16,11 +16,8 @@
       "ref": "v0.3.2",
       "src": "python/quarter/money.py",
       "sha256": "9a4158fef0be41cb8b7415f05f3d0f97121274985224d67c06812b412f0e67be",
-      "pending": true,
-      "fallback_repo": "quarterso/proofs",
-      "fallback_ref": "db80b98aa4ddd45d0dcc9cdb0ce15ed7985fd66a",
-      "local_env": "QUARTER_PROOFS_SRC",
-      "note": "Quarter Proofs is not published yet; the expected tag is v0.3.2. Verified against the proofs repo (bundle 482ddd47, commit db80b98) via QUARTER_PROOFS_SRC until the tag exists."
+      "pending": false,
+      "note": "Minor-units arithmetic the match and gross-to-net steps rest on."
     },
     {
       "dest": "python/quarter/bizdays.py",
@@ -28,10 +25,7 @@
       "ref": "v0.3.2",
       "src": "python/quarter/bizdays.py",
       "sha256": "82a027ce3a9f6e72c388b02db2ca23d46a9329bb95bdd34a02cecc32f45eef44",
-      "pending": true,
-      "fallback_repo": "quarterso/proofs",
-      "fallback_ref": "db80b98aa4ddd45d0dcc9cdb0ce15ed7985fd66a",
-      "local_env": "QUARTER_PROOFS_SRC"
+      "pending": false
     },
     {
       "dest": "python/quarter/nickel/__init__.py",
@@ -39,10 +33,7 @@
       "ref": "v0.3.2",
       "src": "python/quarter/nickel/__init__.py",
       "sha256": "cb8e628969d2748daf585609cf66521c4e741d2376210f76fd19775c54669b95",
-      "pending": true,
-      "fallback_repo": "quarterso/proofs",
-      "fallback_ref": "db80b98aa4ddd45d0dcc9cdb0ce15ed7985fd66a",
-      "local_env": "QUARTER_PROOFS_SRC"
+      "pending": false
     },
     {
       "dest": "python/quarter/nickel/payouts.py",
@@ -50,10 +41,8 @@
       "ref": "v0.3.2",
       "src": "python/quarter/nickel/payouts.py",
       "sha256": "d4245f7e9dbfec0bac4b17b9a1ebffe23abaf1209ecc4245cbbeeeb07fca9ef5",
-      "pending": true,
-      "fallback_repo": "quarterso/proofs",
-      "fallback_ref": "db80b98aa4ddd45d0dcc9cdb0ce15ed7985fd66a",
-      "local_env": "QUARTER_PROOFS_SRC"
+      "pending": false,
+      "note": "The payout match step (quarter.nickel.payouts), imported by pipeline/execute.py."
     },
     {
       "dest": "python/quarter/nickel/gross_to_net.py",
@@ -61,10 +50,8 @@
       "ref": "v0.3.2",
       "src": "python/quarter/nickel/gross_to_net.py",
       "sha256": "b155a18359cafedbb9c56703d976606ddef34ca42233e6e3c60bd85f95e7e631",
-      "pending": true,
-      "fallback_repo": "quarterso/proofs",
-      "fallback_ref": "db80b98aa4ddd45d0dcc9cdb0ce15ed7985fd66a",
-      "local_env": "QUARTER_PROOFS_SRC"
+      "pending": false,
+      "note": "The gross-to-net step (quarter.nickel.gross_to_net), imported by pipeline/execute.py."
     },
     {
       "dest": "python/quarter/nickel/table.py",
@@ -72,11 +59,8 @@
       "ref": "v0.3.2",
       "src": "python/quarter/nickel/table.py",
       "sha256": "d881e49f64d39721ed7609f558c18b7d34357c234e3b1e06f02f17ca90577fdf",
-      "pending": true,
-      "fallback_repo": "quarterso/proofs",
-      "fallback_ref": "db80b98aa4ddd45d0dcc9cdb0ce15ed7985fd66a",
-      "local_env": "QUARTER_PROOFS_SRC",
-      "note": "Quarter Proofs' answer-table output (COLUMNS, GTN_COLUMNS, rows, gtn_rows, write_csv). Flows imports it in pipeline/execute.py. It exists only in proofs, never in the quarter monorepo."
+      "pending": false,
+      "note": "Quarter Proofs' answer-table output (COLUMNS, GTN_COLUMNS, rows, gtn_rows, write_csv). Flows imports it in pipeline/execute.py."
     }
   ]
 }
