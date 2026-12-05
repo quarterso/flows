@@ -6,6 +6,10 @@ while the version is below 1.0.0 a minor version may change the public interface
 
 ## Unreleased
 
+- **`write_output` refuses a column name that is not a plain SQL identifier** before building the `CREATE TABLE`
+  statement for the `sqlite` output (`^[A-Za-z_][A-Za-z0-9_]*$`), raising a clear error that names the offending
+  column instead of interpolating it into SQL. Defence-in-depth: today columns come only from the fixed
+  `COLUMNS`/`GTN_COLUMNS`, so this never fires in normal use.
 - **Split out of the [quarter](https://github.com/quarterso/quarter) monorepo** into its own repository, with
   history. Quarter Flows is the pipeline tool (`python/quarter/pipeline/`): one TOML file names the sources, steps,
   checks and outputs, and one command reads each source once through Quarter Ingest, matches payouts to the bank,
