@@ -6,6 +6,8 @@ while the version is below 1.0.0 a minor version may change the public interface
 
 ## Unreleased
 
+## 0.3.3 (2026-12-04)
+
 - **`write_output` refuses a column name that is not a plain SQL identifier** before building the `CREATE TABLE`
   statement for the `sqlite` output (`^[A-Za-z_][A-Za-z0-9_]*$`), raising a clear error that names the offending
   column instead of interpolating it into SQL. Defence-in-depth: today columns come only from the fixed

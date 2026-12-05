@@ -3,4 +3,4 @@
 (quarter.files) and Quarter Proofs modules (quarter.money, quarter.bizdays, quarter.nickel) sit beside it at their
 original import paths. See VENDORED.md. Standard library only; Python 3.11 or newer."""
 
-VERSION = "0.3.1"
+VERSION = "0.3.3"
