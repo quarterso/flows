@@ -41,17 +41,40 @@ def fetch(repo: str, ref: str, src: str) -> bytes:
 
 
 def source_for(entry: dict):
-    """The (repo, ref) to verify against: the pin, or the fallback while the entry is pending and its tag is missing."""
+    """The (repo, ref, bytes) to verify against.
+
+    For a published pin, that is the pin itself. For a `pending` entry (a source tool not published yet) it is the
+    fallback repo and ref, used until the tool's tag exists. When the source tool is not yet pushed to GitHub at all
+    (its repo and the fallback both 404 or report an empty repository), and the entry names a `local_env`, the bytes
+    are read from that local checkout instead (set the env var to the tool's repository root); this is how the
+    copy-check verifies against a local bundle of the source repo until it is published. See the README "Not done yet".
+    """
     repo, ref = entry["repo"], entry["ref"]
-    if entry.get("pending"):
-        try:
-            return repo, ref, fetch(repo, ref, entry["src"])
-        except urllib.error.HTTPError as e:
-            if e.code == 404 and entry.get("fallback_repo"):
-                fr, fref = entry["fallback_repo"], entry["fallback_ref"]
-                return fr, fref, fetch(fr, fref, entry["src"])
+    if not entry.get("pending"):
+        return repo, ref, fetch(repo, ref, entry["src"])
+
+    def _local():
+        base = os.environ.get(entry["local_env"]) if entry.get("local_env") else None
+        if not base:
+            return None
+        return f"{entry['local_env']}={base}", "local", (Path(base) / entry["src"]).read_bytes()
+
+    try:
+        return repo, ref, fetch(repo, ref, entry["src"])
+    except urllib.error.HTTPError as e:
+        if e.code not in (404, 409):
             raise
-    return repo, ref, fetch(repo, ref, entry["src"])
+        if entry.get("fallback_repo"):
+            fr, fref = entry["fallback_repo"], entry["fallback_ref"]
+            try:
+                return fr, fref, fetch(fr, fref, entry["src"])
+            except urllib.error.HTTPError as e2:
+                if e2.code not in (404, 409):
+                    raise
+        local = _local()
+        if local is not None:
+            return local
+        raise
 
 
 def main() -> int:
