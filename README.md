@@ -36,13 +36,13 @@ checks that the rerun writes the same bytes and that each run's receipt names th
 
 A pipeline file (`pipeline.toml`) names, in TOML tables:
 
-- `[[source]]` — each export to read, with the reader kind in `as` (`stripe` for a Stripe Payouts report, `csv`,
+- `[[source]]`: each export to read, with the reader kind in `as` (`stripe` for a Stripe Payouts report, `csv`,
   `bai`, `camt` for a bank statement). Download the Payouts report from Stripe → Reports → Payouts, and the statement
   from your bank.
-- `[[step]]` — `match` (payouts against the bank) or `gross_to_net` (a payout against its itemized rows).
-- `[[check]]` — a rule that fails the run with its rows, for example `payout_missing` or `payout_late` with
+- `[[step]]`: `match` (payouts against the bank) or `gross_to_net` (a payout against its itemized rows).
+- `[[check]]`: a rule that fails the run with its rows, for example `payout_missing` or `payout_late` with
   `after_business_days`.
-- `[[output]]` — where to write, by extension: `.csv`, `.jsonl` or `.sqlite`.
+- `[[output]]`: where to write, by extension: `.csv`, `.jsonl` or `.sqlite`.
 
 ```sh
 export QUARTER_INGEST_BIN=/path/to/quarter-ingest
@@ -81,11 +81,11 @@ formula, and amounts stay in minor units with the currency's own exponent.
 
 ## Use it with the rest
 
-- **`quarter`** — `quarter flows ...` is one of the subcommands of the [quarter](https://github.com/quarterso/quarter)
+- **`quarter`**: `quarter flows ...` is one of the subcommands of the [quarter](https://github.com/quarterso/quarter)
   command; this repository is the same tool, standalone as `python3 -m quarter.pipeline`.
-- **Quarter Ingest** — the reader this tool depends on, [quarterso/ingest](https://github.com/quarterso/ingest)
+- **Quarter Ingest**: the reader this tool depends on, [quarterso/ingest](https://github.com/quarterso/ingest)
   (binary `quarter-ingest`).
-- **Claude, Cursor, VS Code** — the money skills ship in the Claude plugin. Install it with:
+- **Claude, Cursor, VS Code**: the money skills ship in the Claude plugin. Install it with:
 
   ```
   /plugin marketplace add quarterso/skills
