@@ -16,6 +16,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 
 from stand_in import CONTRACT, StandIn, lines
 
+from quarter.nickel.table import COLUMNS, GTN_COLUMNS
 from quarter.pipeline import cli, execute, spec
 
 
@@ -211,6 +212,48 @@ class Cli(Run):
         self.assertEqual(code, 2)
         self.assertIn("step shell is not known", err)
         self.assertFalse((self.dir / "runs").exists())
+
+
+class WriteOutputColumnGuard(unittest.TestCase):
+    """write_output's sqlite CREATE TABLE path refuses any column name that is not a plain SQL identifier, so a future
+    caller cannot inject SQL through a column name. Today columns are always the fixed COLUMNS/GTN_COLUMNS, which pass,
+    so this guard never fires in normal use; it is defence-in-depth."""
+
+    def setUp(self):
+        tmp = tempfile.TemporaryDirectory()
+        self.addCleanup(tmp.cleanup)
+        self.dir = Path(tmp.name).resolve()
+
+    def out(self, name, fmt="sqlite"):
+        return spec.Output(path=self.dir / name, format=fmt)
+
+    def _row(self, columns):
+        return {c: (0 if c in execute.INTEGERS else "x") for c in columns}
+
+    def test_normal_columns_still_write_a_sqlite_table(self):
+        # GOOD: the real GTN_COLUMNS are plain identifiers, so the table is built exactly as before.
+        table = [self._row(GTN_COLUMNS)]
+        data = execute.write_output(self.out("gtn.sqlite"), table, GTN_COLUMNS)
+        self.assertEqual(data, (self.dir / "gtn.sqlite").read_bytes())
+        db = sqlite3.connect(self.dir / "gtn.sqlite")
+        self.addCleanup(db.close)
+        self.assertEqual([r[1] for r in db.execute("PRAGMA table_info(answers)")], list(GTN_COLUMNS))
+        self.assertEqual(db.execute("SELECT count(*) FROM answers").fetchone(), (1,))
+        # The default COLUMNS set also passes the guard and writes its table.
+        execute.write_output(self.out("match.sqlite"), [self._row(COLUMNS)], COLUMNS)
+        self.assertTrue((self.dir / "match.sqlite").exists())
+
+    def test_a_column_name_that_is_not_an_identifier_is_refused_and_writes_nothing(self):
+        # BAD: a space, a semicolon, a quote, or an injection payload is refused by name; no file is created.
+        for bad in ("bad name", "amount; DROP TABLE answers", 'a"b', '"); DROP TABLE answers;--'):
+            with self.subTest(bad=bad):
+                columns = ("payout_id", bad)
+                table = [{"payout_id": "po_A", bad: "v"}]
+                with self.assertRaises(ValueError) as cm:
+                    execute.write_output(self.out("bad.sqlite"), table, columns)
+                self.assertIn(bad, str(cm.exception))
+                self.assertFalse((self.dir / "bad.sqlite").exists())
+                self.assertFalse((self.dir / "bad.sqlite.tmp").exists())
 
 
 if __name__ == "__main__":

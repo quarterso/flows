@@ -13,6 +13,7 @@ from __future__ import annotations
 import hashlib
 import json
 import os
+import re
 import sqlite3
 import time
 from datetime import UTC, datetime
@@ -129,6 +130,11 @@ def _checker(check):
     return run_check
 
 
+# A plain SQL identifier: a letter or underscore, then letters, digits or underscores. Column names are interpolated
+# into the CREATE TABLE statement below, so any name that is not one of these is refused rather than built into SQL.
+IDENTIFIER = re.compile(r"^[A-Za-z_][A-Za-z0-9_]*$")
+
+
 def _type(column: str) -> str:
     return "INTEGER" if column in INTEGERS else "TEXT"
 
@@ -138,6 +144,14 @@ def write_output(output, table: list[dict], columns: tuple = COLUMNS) -> bytes:
     # formula-guarded, atomic write). jsonl and sqlite are Flows' own run outputs.
     if output.format == "csv":
         return write_csv(output.path, table, columns)
+    if output.format == "sqlite":
+        # Defence-in-depth: the column names are interpolated into CREATE TABLE, so refuse any that is not a plain SQL
+        # identifier before building the statement. Today columns are always COLUMNS/GTN_COLUMNS, so this never fires.
+        for column in columns:
+            if not IDENTIFIER.fullmatch(column):
+                raise ValueError(
+                    f"write_output: refusing to build SQL, column name is not a plain identifier: {column!r}"
+                )
     output.path.parent.mkdir(parents=True, exist_ok=True)
     tmp = output.path.with_name(output.path.name + ".tmp")
     tmp.unlink(missing_ok=True)
